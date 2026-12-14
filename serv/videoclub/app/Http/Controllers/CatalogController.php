@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 class CatalogController extends Controller
 {
-    $arrayPeliculas = array(
+   private $arrayPeliculas = array(
 		array(
 			'title' => 'El padrino',
 			'year' => '1972', 
@@ -171,8 +171,8 @@ class CatalogController extends Controller
 
     public function getIndex()
     {
-        return this->arrayPeliculas;
-    }
+        return view('catalog.index', ['arrayPeliculas' => $this->arrayPeliculas]);
+	}
 
     public function getShow($id)
     {
